@@ -1,0 +1,65 @@
+{
+  "name": "agent-workflow-template",
+  "version": "1.0.0",
+  "description": "Portable PR review + Jira + self-reflection agent workflow",
+  "files": {
+    "agents": [
+      ".github/agents/pm.agent.md",
+      ".github/agents/builder.agent.md",
+      ".github/agents/engineer.agent.md",
+      ".github/agents/architect.agent.md",
+      ".github/agents/designer.agent.md",
+      ".github/agents/security.agent.md",
+      ".github/agents/tester.agent.md",
+      ".github/agents/pr-reviewer.agent.md",
+      ".github/agents/reflector.agent.md",
+      ".github/agents/speckit.atlassian.sync-progress.agent.md",
+      ".github/agents/speckit.atlassian.sync-spec.agent.md",
+      ".github/agents/speckit.atlassian.sync-tasks.agent.md",
+      ".github/agents/speckit.atlassian.sync-plan.agent.md"
+    ],
+    "instructions": [
+      ".github/instructions/pr-review-workflow.instructions.md",
+      ".github/instructions/dev-practices.instructions.md"
+    ],
+    "prompts": [
+      ".github/prompts/speckit.analyze.prompt.md",
+      ".github/prompts/speckit.checklist.prompt.md",
+      ".github/prompts/speckit.clarify.prompt.md",
+      ".github/prompts/speckit.constitution.prompt.md",
+      ".github/prompts/speckit.implement.prompt.md",
+      ".github/prompts/speckit.plan.prompt.md",
+      ".github/prompts/speckit.specify.prompt.md",
+      ".github/prompts/speckit.tasks.prompt.md"
+    ],
+    "workflows": [
+      ".github/workflows/copilot-review.yml"
+    ],
+    "hooks": [
+      ".github/hooks/post-push.sh"
+    ],
+    "scripts": [
+      "scripts/pr-review-monitor.sh",
+      "scripts/pr-review-extract.sh",
+      "scripts/pr-review-resolve.sh"
+    ],
+    "other": [
+      ".github/reflections/.gitkeep"
+    ]
+  },
+  "tokens": {
+    "{{PROJECT_NAME}}": "Human-readable project name",
+    "{{PROJECT_KEY}}": "Jira project key (e.g., MAV, PROJ)",
+    "{{CONFLUENCE_SPACE}}": "Confluence space key (e.g., MA, PS)",
+    "{{MCP_ATLASSIAN_PREFIX}}": "MCP tool prefix for Atlassian (e.g., mcp-atlassian-dev)",
+    "{{MCP_GITHUB_PREFIX}}": "MCP tool prefix for GitHub (e.g., github-mcp)",
+    "{{AGENT_PREFIX}}": "Prefix for agent filenames (e.g., mavida, acme)",
+    "{{INSTANCE_URL}}": "Atlassian instance URL (e.g., https://yourteam.atlassian.net)"
+  },
+  "preserveExisting": [
+    ".specify/",
+    ".specify/memory/constitution.md",
+    "specs/",
+    ".github/copilot-instructions.md"
+  ]
+}
